@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Lückentext – Künstliche Intelligenz</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#cfefff;
+padding:30px;
+}
+
+.wrapper{
+max-width:1200px;
+margin:auto;
+}
+
+.layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.text{
+line-height:1.7;
+}
+
+.lucke{
+background:#eee;
+padding:4px 8px;
+border-radius:4px;
+font-weight:bold;
+}
+
+.option{
+display:flex;
+gap:10px;
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+margin:8px 0;
+}
+
+.option:hover{
+background:#e8f7ff;
+}
+
+input{
+width:50px;
+padding:4px;
+}
+
+.correct{
+background:#b9f6ca;
+}
+
+.wrong{
+background:#ffcdd2;
+}
+
+.buttons{
+text-align:center;
+margin-top:25px;
+}
+
+button{
+padding:12px 22px;
+margin:6px;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+.check{
+background:#4CAF50;
+color:white;
+}
+
+.restart{
+background:#f44336;
+color:white;
+}
+
+.result{
+margin-top:20px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="layout">
+
+<div class="box">
+
+<h2>Künstliche Intelligenz im Alltag</h2>
+
+<div class="text">
+
+<p>
+Künstliche Intelligenz, oft einfach KI genannt, spielt in unserem Alltag eine immer größere Rolle. 
+Viele Menschen nutzen sie täglich, ohne sich dessen bewusst zu sein. 
+<span class="lucke">[1]</span> 
+Wenn wir zum Beispiel eine Suchmaschine benutzen oder eine Navigations-App öffnen, 
+arbeiten im Hintergrund komplexe Algorithmen.
+</p>
+
+<p>
+Auch in der Arbeitswelt verändert KI viele Prozesse. 
+<span class="lucke">[2]</span> 
+In einigen Bereichen können Maschinen heute Aufgaben schneller und genauer erledigen als Menschen.
+</p>
+
+<p>
+Diese Entwicklung sorgt jedoch auch für Diskussionen. 
+<span class="lucke">[3]</span> 
+Andere sehen dagegen vor allem neue Chancen und Möglichkeiten für Innovationen.
+</p>
+
+<p>
+Besonders im medizinischen Bereich zeigt sich das Potenzial der Technologie. 
+<span class="lucke">[4]</span> 
+Dadurch können Krankheiten oft früher erkannt werden.
+</p>
+
+<p>
+Gleichzeitig stellt sich die Frage nach ethischen Grenzen. 
+<span class="lucke">[5]</span> 
+Experten betonen daher die Bedeutung klarer Regeln für den Einsatz solcher Systeme.
+</p>
+
+<p>
+Fest steht jedoch, dass KI unsere Gesellschaft langfristig verändern wird. 
+<span class="lucke">[6]</span> 
+Entscheidend wird sein, wie verantwortungsvoll wir diese Technologie nutzen.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="box">
+
+<h3>Welche Sätze passen in die Lücken?</h3>
+<p>Zwei Sätze passen nicht.</p>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>A</b> Kritiker warnen jedoch davor, dass viele Arbeitsplätze verschwinden könnten.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>B</b> Computerprogramme können große Mengen medizinischer Daten analysieren.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>C</b> In Fabriken übernehmen intelligente Systeme bereits zahlreiche Routineaufgaben.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>D</b> Viele Menschen wissen jedoch nicht genau, wie diese Technologien funktionieren.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>E</b> Deshalb beschäftigen sich Politiker und Wissenschaftler intensiv mit diesem Thema.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>F</b> Trotzdem bleibt der Mensch in vielen Bereichen unverzichtbar.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>G</b> Früher wurden Computer hauptsächlich zum Schreiben von Texten verwendet.
+</div>
+
+<div class="option">
+<input type="number" min="1" max="6">
+<b>H</b> Viele Menschen hören beim Arbeiten gern Musik.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="buttons">
+<button class="check" onclick="checkAnswers()">Antworten überprüfen</button>
+<button class="restart" onclick="restart()">Neu starten</button>
+</div>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+
+const solutions={
+"D":1,
+"C":2,
+"A":3,
+"B":4,
+"E":5,
+"F":6
+};
+
+function checkAnswers(){
+
+let score=0;
+
+document.querySelectorAll(".option").forEach(opt=>{
+
+let letter=opt.querySelector("b").innerText;
+let value=opt.querySelector("input").value;
+
+if(value==="") return;
+
+if(solutions[letter]==value){
+opt.classList.add("correct");
+score++;
+}else{
+opt.classList.add("wrong");
+}
+
+});
+
+document.getElementById("result").innerText="Ergebnis: "+score+" / 6 richtig";
+
+}
+
+function restart(){
+
+document.querySelectorAll("input").forEach(i=>i.value="");
+
+document.querySelectorAll(".option").forEach(opt=>{
+opt.classList.remove("correct","wrong");
+});
+
+document.getElementById("result").innerText="";
+
+}
+
+</script>
+
+</body>
+</html>
